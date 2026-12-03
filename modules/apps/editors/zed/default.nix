@@ -1,5 +1,9 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
+  imports = [
+    inputs.zed-extensions.homeManagerModules.default
+  ];
+
   home.packages = with pkgs; [
     zed-editor
     nil
@@ -21,5 +25,12 @@
 
       lsp.nil.settings.nix.flake.autoArchive = false;
     };
+  };
+
+  programs.zed-editor-extensions = {
+    enable = true;
+    packages = with pkgs.zed-extensions; [
+      csharp
+    ];
   };
 }

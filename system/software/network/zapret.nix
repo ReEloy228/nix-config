@@ -8,7 +8,7 @@
 
     # 1. Отключаем GameFilter ("null" — строго строкой), чтобы zapret не ломал
     # игровые и служебные порты Steam (27015–27050)
-    gameFilter = "null";
+    gameFilter = "all";
 
     listGeneral = [
       "tr.rbxcdn.com"

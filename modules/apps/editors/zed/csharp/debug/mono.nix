@@ -21,9 +21,54 @@ let
     mkdir -p "${extensionsDir}/${extensionName}"
     cp -r ${extensionSrc}/* "${extensionsDir}/${extensionName}/"
     chmod -R u+w "${extensionsDir}/${extensionName}"
-    echo "Extension ${extensionName} installed to ${extensionsDir}/${extensionName}"
   '';
 
+  unity-dap-wrapper = pkgs.writeScriptBin "unity-dap-wrapper" ''
+    #!${pkgs.python3}/bin/python3
+    import sys, subprocess, json, threading
+
+    # Вычисляем актуальный порт Unity прямо в момент нажатия F5
+    try:
+        out = subprocess.check_output(["${pkgs.procps}/bin/pgrep", "-f", "Unity -projectpath"], text=True)
+        pid = int(out.strip().splitlines()[0])
+        port = 56000 + (pid % 1000)
+    except Exception:
+        port = 56000
+
+    # Запускаем оригинальный mono с адаптером UnityDAP
+    proc = subprocess.Popen(
+        ["${pkgs.mono}/bin/mono"] + sys.argv[1:],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE
+    )
+
+    def forward_in():
+        while True:
+            header = sys.stdin.buffer.readline()
+            if not header:
+                break
+            if header.lower().startswith(b"content-length:"):
+                length = int(header.split(b":")[1].strip())
+                sys.stdin.buffer.readline() # пустая строка
+                body = sys.stdin.buffer.read(length).decode("utf-8")
+                msg = json.loads(body)
+                if msg.get("command") == "attach" and "arguments" in msg:
+                    msg["arguments"]["port"] = port
+                new_body = json.dumps(msg).encode("utf-8")
+                proc.stdin.write(f"Content-Length: {len(new_body)}\r\n\r\n".encode("ascii") + new_body)
+                proc.stdin.flush()
+
+    def forward_out():
+        while True:
+            data = proc.stdout.read1(4096)
+            if not data:
+                break
+            sys.stdout.buffer.write(data)
+            sys.stdout.buffer.flush()
+
+    threading.Thread(target=forward_in, daemon=True).start()
+    forward_out()
+  '';
 in
 {
   home.packages = with pkgs; [
@@ -34,17 +79,15 @@ in
     ${installExtension}
   '';
 
-  programs.zed-editor = {
-    userSettings = {
-      dap = {
-        UnityDAP = {
-          binary = "${pkgs.mono}/bin/mono";
-        };
+  programs.zed-editor.userSettings = {
+    dap = {
+      UnityDAP = {
+        binary = "${unity-dap-wrapper}/bin/unity-dap-wrapper";
       };
     };
   };
 
-  home.file.".config/zed/debug-template-unity.json".text = ''
+  home.file.".config/zed/csharp/debug/mono-template.json".text = ''
     [
       {
         "label": "Attach to Unity (Mono)",
@@ -56,20 +99,5 @@ in
         "logLevel": "warn"
       }
     ]
-  '';
-
-  home.file.".config/zed/debug-readme-unity.txt".text = ''
-    Debugging Unity via Mono (Unity Engine extension):
-
-    1. Make sure the Unity Engine extension is installed in Zed (it is copied automatically during the home-manager switch).
-    2. Enable Editor Attaching in Unity: Edit → Preferences → General → Editor Attaching
-    3. Launch Unity with your project and wait for it to load completely.
-    4. Find the PID of the Unity main process: pgrep -f "Unity -projectpath /path/to/your/project" (note that -projectpath with a lowercase is the main process, import workers use -projectPath with a large P and are not suitable)
-    5. Calculate the Unity debugger port using the formula: port = 56000 + (PID % 1000) Example: PID = 81327 → port = 56000 + 327 = 56327
-    6. Copy the debug-template-unity.json to.zed/debug.json at the root of the project: mkdir -p /path/to/project/.zed cp ~/.config/zed/debug-template-unity.json /path/to/project/.zed/debug.json
-    7. Open.zed/debug.json and replace the "port" value with the calculated value.
-    8. Run debugging in Zed (F5) and select the "Attach to Unity (Mono)" configuration.
-
-    Note: Unity's PID changes every time the editor is restarted, Therefore, the port needs to be recalculated.
   '';
 }

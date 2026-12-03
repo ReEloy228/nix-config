@@ -67,6 +67,10 @@
       url = "github:storytold/effectcraft";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zed-extensions = {
+      url = "github:DuskSystems/nix-zed-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -92,6 +96,7 @@
       kopuz,
       artcraft-nix,
       effectcraft,
+      zed-extensions,
       ...
     }@inputs:
     let
@@ -100,6 +105,7 @@
       overlays = [
         inputs.rust-overlay.overlays.default
         inputs.artcraft-nix.overlays.default
+        zed-extensions.overlays.default
         (final: prev: {
           caelestia-sync = caelestia-stylix-sync.packages.${system}.caelestia-sync;
 
@@ -107,11 +113,6 @@
           palera1n = final.callPackage ./external/palera1n.nix { };
           v2raya = final.callPackage ./external/v2raya.nix { };
           yt-dlp = final.callPackage ./external/yt-dlp.nix { };
-
-          word-craft = final.callPackage ./external/art-craft/word-craft.nix { };
-
-          photocraft = final.artcraft.photocraft;
-          effectcraft = final.artcraft.effectcraft;
 
           serein = prev.serein.override (
             oldAttrs:
@@ -138,9 +139,6 @@
       packages.${system} = {
         inherit (pkgs)
           v2raya
-          photocraft
-          effectcraft
-          word-craft
           palera1n
           kryoto-desktop
           soundcloud-desktop

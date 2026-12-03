@@ -96,11 +96,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795512314,
-        "narHash": "sha256-/VXVPhrZdy1Ddh12PjWnwPO/2/x7LlstIj7D5BA1+50=",
+        "lastModified": 1795679461,
+        "narHash": "sha256-JASrMc7I2vEerUHaDtMUOwaQzMS3i/kPysB7XtvQuDY=",
         "owner": "caelestia-dots",
         "repo": "cli",
-        "rev": "640ac5abf64ce0f101dda0c3984b34f563d6df1d",
+        "rev": "96261c0677aa9e9929125d4c5be35593b5ef80e0",
         "type": "github"
       },
       "original": {
@@ -169,11 +169,11 @@
         "quickshell": "quickshell"
       },
       "locked": {
-        "lastModified": 1795449321,
-        "narHash": "sha256-LIUOZFwfsaO/9yxa/byduaY8RhF6f+ZUO/QUc0lqG5g=",
+        "lastModified": 1795655776,
+        "narHash": "sha256-0iiPMGLslamdvI7CDuy5+/PTtokJingmC/iblXLxqpk=",
         "owner": "caelestia-dots",
         "repo": "shell",
-        "rev": "1e44367c34ee36607b1d3d5f93cd28c35c3aaa8c",
+        "rev": "3605357e1e3d48346943509153c000e3facf4126",
         "type": "github"
       },
       "original": {
@@ -220,11 +220,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795449321,
-        "narHash": "sha256-LIUOZFwfsaO/9yxa/byduaY8RhF6f+ZUO/QUc0lqG5g=",
+        "lastModified": 1795655776,
+        "narHash": "sha256-0iiPMGLslamdvI7CDuy5+/PTtokJingmC/iblXLxqpk=",
         "owner": "caelestia-dots",
         "repo": "shell",
-        "rev": "1e44367c34ee36607b1d3d5f93cd28c35c3aaa8c",
+        "rev": "3605357e1e3d48346943509153c000e3facf4126",
         "type": "github"
       },
       "original": {
@@ -273,11 +273,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794107011,
-        "narHash": "sha256-sE88BUKVYbaW/3SUZAWCOPznl0zfWVSRrHRUewpXtls=",
+        "lastModified": 1795789194,
+        "narHash": "sha256-jkaofzflrarOKim1Xb90yvnKo059YLJw9xTFtNcXplo=",
         "owner": "storytold",
         "repo": "effectcraft",
-        "rev": "3e0c77ca6860b94d13f73d96c2a5222e4e353102",
+        "rev": "01a61a9462f58f25142ab54c98d23cb26917b2e1",
         "type": "github"
       },
       "original": {
@@ -682,11 +682,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1794042290,
-        "narHash": "sha256-ziZn2PvCJE5JEEpqTdxXwJpPB+L3YqoCpTAMCzyaP3U=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -806,6 +806,7 @@
         "stylix": "stylix",
         "waydroid-script": "waydroid-script",
         "zapret-discord-youtube": "zapret-discord-youtube",
+        "zed-extensions": "zed-extensions",
         "zen-browser": "zen-browser"
       }
     },
@@ -842,6 +843,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "5aa410a1df0e4e9c25f3818320651c2bddf66aff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_3": {
+      "inputs": {
+        "nixpkgs": [
+          "zed-extensions",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1788077403,
+        "narHash": "sha256-c20YZQKzQ27qC6Wh729fWRTpI7oV4+7Ur4icKssD4Wc=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "89e26eeaafa88a2ede4778734acc794ff0299beb",
         "type": "github"
       },
       "original": {
@@ -1038,16 +1060,37 @@
     "zapret-flowseal": {
       "flake": false,
       "locked": {
-        "lastModified": 1793782619,
-        "narHash": "sha256-/MjMxKemN5qKbEMEkLzF0jTAlOv4EwnHwmrmWotbqXw=",
+        "lastModified": 1796107610,
+        "narHash": "sha256-AoWyAbWbLfd/ZHzb4GGl6MlQbxMiT3vO9W4tKw59rv4=",
         "owner": "Flowseal",
         "repo": "zapret-discord-youtube",
-        "rev": "2401b7a13837139b0265632464ba563dddbf80d8",
+        "rev": "7ae24b4cb97b25bdeea8ddd20c5abeae1dab0dda",
         "type": "github"
       },
       "original": {
         "owner": "Flowseal",
         "repo": "zapret-discord-youtube",
+        "type": "github"
+      }
+    },
+    "zed-extensions": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_3"
+      },
+      "locked": {
+        "lastModified": 1796043631,
+        "narHash": "sha256-HcgReIvrlM84O5DfWLQVha55drwyF8EOKJkBzcA/n3k=",
+        "owner": "DuskSystems",
+        "repo": "nix-zed-extensions",
+        "rev": "1c5404a07ff65784b256943acba7bf3e81a177b4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DuskSystems",
+        "repo": "nix-zed-extensions",
         "type": "github"
       }
     },
