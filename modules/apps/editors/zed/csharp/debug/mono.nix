@@ -27,7 +27,6 @@ let
     #!${pkgs.python3}/bin/python3
     import sys, subprocess, json, threading
 
-    # Вычисляем актуальный порт Unity прямо в момент нажатия F5
     try:
         out = subprocess.check_output(["${pkgs.procps}/bin/pgrep", "-f", "Unity -projectpath"], text=True)
         pid = int(out.strip().splitlines()[0])
@@ -35,7 +34,6 @@ let
     except Exception:
         port = 56000
 
-    # Запускаем оригинальный mono с адаптером UnityDAP
     proc = subprocess.Popen(
         ["${pkgs.mono}/bin/mono"] + sys.argv[1:],
         stdin=subprocess.PIPE,

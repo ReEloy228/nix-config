@@ -9,11 +9,11 @@ let
     "-p MemorySwapMax=0"
     "-p CPUWeight=20"
     "-p IOWeight=20"
-    "-p IOReadBandwidthMax='${disk} 150M'"
-    "-p IOWriteBandwidthMax='${disk} 150M'"
+    "-p IOReadBandwidthMax='${disk} 500M'"
+    "-p IOWriteBandwidthMax='${disk} 500M'"
   ];
 
-  buildFlags = "-K --cores=6 --max-jobs=5";
+  buildFlags = "-K --cores=2 --max-jobs=2";
   rebuildCmd = "${runLimited} nixos-rebuild";
   syncCmd = "sudo python3 /etc/nixos/system/scripts/sync/sync.py /home/user/Projects/nixos-config --ignore-file /etc/nixos/system/scripts/sync/sync.ignore --dontsync-file /etc/nixos/system/scripts/sync/dontsync.ignore";
 in

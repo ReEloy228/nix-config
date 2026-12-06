@@ -5,6 +5,17 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
+
+    nixpkgs-overlaid = {
+      url = "path:./nixpkgs-overlaid"; # было: path:./nixpkgs-overlaid.nix
+      inputs = {
+        nixpkgs-unstable.follows = "nixpkgs-unstable";
+        rust-overlay.follows = "rust-overlay";
+      };
+    };
+    # Если в под-флейке используются artcraft-nix / zed-extensions, добавьте и для них follows
+    # ... и другие input'ы, которые используются в оверлее, если нужно
+
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -50,7 +61,7 @@
     };
     serein = {
       url = "github:ViceVerse-cz/Serein";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs-overlaid"; # <-- Ключевое изменение
     };
     freesmlauncher = {
       url = "github:FreesmTeam/FreesmLauncher";
@@ -114,7 +125,8 @@
           v2raya = final.callPackage ./external/v2raya.nix { };
           yt-dlp = final.callPackage ./external/yt-dlp.nix { };
 
-          serein = prev.serein.override (
+          /*
+            serein = prev.serein.override (
             oldAttrs:
             let
               rustToolchain = final.rust-bin.stable.latest.default;
@@ -126,7 +138,17 @@
             {
               rustPlatform = newRustPlatform;
             }
-          );
+            );
+          */
+
+          /*
+            rustPackages_1_100 = {
+            rustPlatform = final.makeRustPlatform {
+              cargo = final.rust-bin.stable.latest.default;
+              rustc = final.rust-bin.stable.latest.default;
+            };
+            };
+          */
 
           kryoto-desktop = final.callPackage ./external/kryoto-desktop.nix { };
         })
