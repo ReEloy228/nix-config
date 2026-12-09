@@ -4,19 +4,33 @@
 
   services.zapret-discord-youtube = {
     enable = true;
-    configName = "general(ALT13)";
+    configName = "general (ALT14)";
 
-    # 1. Отключаем GameFilter ("null" — строго строкой), чтобы zapret не ломал
-    # игровые и служебные порты Steam (27015–27050)
     gameFilter = "all";
+    ipv6 = false;
+    youtubeWs = null;
 
     listGeneral = [
+      #Roblox
+      "roblox.com"
+      "rbxcdn.com"
       "tr.rbxcdn.com"
+      "https://rbxcdn.com"
+      "assetdelivery.roblox.com"
+      "https://roblox.com"
+      "rbxtrk.com"
+      #GitHub
+      "github.com"
+      "api.github.com"
+      "https://githubusercontent.com"
+      "https://githubusercontent.com"
+      "https://github.com"
+      "githubassets.com"
+      #Other
       "cache.nixos.org"
       "cpan.metacpan.org"
     ];
 
-    # 2. Добавляем домены Steam и его CDN в исключения (поддомены учитываются автоматически)
     listExclude = [
       "steampowered.com"
       "steamcommunity.com"
@@ -26,9 +40,10 @@
       "steamconnecttest.com"
       "valvesoftware.com"
       "akamaihd.net"
+      "ipv6check-http.steamserver.net"
+      "ipv6check-udp.steamserver.net"
     ];
 
-    # 3. Исключаем подсети Akamai CDN, на которых у вас зависал Connectivity test
     ipsetExclude = [
       "23.0.0.0/8"
       "92.122.0.0/15"

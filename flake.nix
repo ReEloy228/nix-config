@@ -7,14 +7,12 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
 
     nixpkgs-overlaid = {
-      url = "path:./nixpkgs-overlaid"; # было: path:./nixpkgs-overlaid.nix
+      url = "path:./nixpkgs-overlaid";
       inputs = {
         nixpkgs-unstable.follows = "nixpkgs-unstable";
         rust-overlay.follows = "rust-overlay";
       };
     };
-    # Если в под-флейке используются artcraft-nix / zed-extensions, добавьте и для них follows
-    # ... и другие input'ы, которые используются в оверлее, если нужно
 
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
@@ -28,7 +26,8 @@
     zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
 
     quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      #url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "github:quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     caelestia-cli = {
@@ -61,7 +60,7 @@
     };
     serein = {
       url = "github:ViceVerse-cz/Serein";
-      inputs.nixpkgs.follows = "nixpkgs-overlaid"; # <-- Ключевое изменение
+      inputs.nixpkgs.follows = "nixpkgs-overlaid";
     };
     freesmlauncher = {
       url = "github:FreesmTeam/FreesmLauncher";
@@ -124,31 +123,6 @@
           palera1n = final.callPackage ./external/palera1n.nix { };
           v2raya = final.callPackage ./external/v2raya.nix { };
           yt-dlp = final.callPackage ./external/yt-dlp.nix { };
-
-          /*
-            serein = prev.serein.override (
-            oldAttrs:
-            let
-              rustToolchain = final.rust-bin.stable.latest.default;
-              newRustPlatform = final.makeRustPlatform {
-                cargo = rustToolchain;
-                rustc = rustToolchain;
-              };
-            in
-            {
-              rustPlatform = newRustPlatform;
-            }
-            );
-          */
-
-          /*
-            rustPackages_1_100 = {
-            rustPlatform = final.makeRustPlatform {
-              cargo = final.rust-bin.stable.latest.default;
-              rustc = final.rust-bin.stable.latest.default;
-            };
-            };
-          */
 
           kryoto-desktop = final.callPackage ./external/kryoto-desktop.nix { };
         })

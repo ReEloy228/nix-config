@@ -15,7 +15,7 @@
         GTK_USE_PORTAL = "0";
         STEAM_FORCE_DESKTOPUI_SCALING = "1";
       };
-      extraArgs = "-no-cef-sandbox -cef-disable-gpu -cef-disable-gpu-compositing";
+      extraArgs = "-no-cef-sandbox -cef-disable-gpu -cef-disable-gpu-compositing -no-ipv6";
     };
     extraCompatPackages = with pkgs; [
       proton-ge-bin

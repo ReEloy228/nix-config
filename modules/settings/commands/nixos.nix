@@ -4,8 +4,8 @@ let
 
   runLimited = builtins.concatStringsSep " " [
     "sudo systemd-run --scope --collect"
-    "-p MemoryHigh=9G"
-    "-p MemoryMax=11G"
+    "-p MemoryHigh=10G"
+    "-p MemoryMax=13G"
     "-p MemorySwapMax=0"
     "-p CPUWeight=20"
     "-p IOWeight=20"
