@@ -79,4 +79,6 @@ in
       settings.csharp.locale = "ru-RU";
     };
   };
+
+  programs.zed-editor-extensions.packages = with pkgs.zed-extensions; [ csharp ];
 }
