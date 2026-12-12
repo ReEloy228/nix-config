@@ -4,11 +4,11 @@
 
   services.zapret-discord-youtube = {
     enable = true;
-    configName = "general (ALT)";
+    configName = "general (ALT12)";
 
     gameFilter = "all";
     ipv6 = false;
-    youtubeWs = null;
+    youtubeWs = "disabled";
 
     listGeneral = [
       #Roblox
