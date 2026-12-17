@@ -12,6 +12,7 @@
   };
 
   programs.caelestia-dots = {
+    enable = true;
     caelestia.shell.enable = lib.mkDefault true;
     caelestia.cli.enable = lib.mkDefault true;
     term.fish.enable = lib.mkDefault true;

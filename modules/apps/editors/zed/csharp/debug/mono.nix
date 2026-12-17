@@ -69,9 +69,7 @@ let
   '';
 in
 {
-  home.packages = with pkgs; [
-    mono
-  ];
+  home.packages = with pkgs; [ mono ];
 
   home.activation.installZedUnityExtension = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     ${installExtension}

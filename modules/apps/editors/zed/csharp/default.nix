@@ -43,9 +43,8 @@ let
   };
 in
 {
-  home.packages = with pkgs; [
+  home.packages = [
     csharp-ls-net10
-    dotnet-sdk_10
     lsp-proxy
   ];
 
@@ -68,6 +67,7 @@ in
       "!roslyn"
       "!omnisharp"
     ];
+
     lsp.csharp-ls = {
       binary = {
         path = lib.getExe lsp-proxy;

@@ -11,17 +11,18 @@
   librsvg,
   pixman,
   python3,
+  nix-update-script,
 }:
 
 let
   nodejs = nodejs_22;
-  version = "1.4.6";
+  version = "1.5.26";
 
   pkg = fetchFromGitHub {
     owner = "xRyul";
     repo = "obsidian-image-converter";
     rev = version;
-    hash = "sha256-Mc2v07CvCXtL8A+iBJJy7be9TABqQPhYfaBypgVT2Tk=i";
+    hash = "sha256-Ii8+Us/wvwGQxVYvuZ+86xSDUllCvRAAAdscbUrcc18=";
   };
 in
 buildNpmPackage.override { inherit nodejs; } (finalAttrs: {
@@ -29,7 +30,7 @@ buildNpmPackage.override { inherit nodejs; } (finalAttrs: {
   inherit version;
   src = pkg;
 
-  npmDepsHash = "sha256-FOkEzlewYXUQ0OoaChf9iTy+sR4fiYrMQ2pU0J0rUAk=";
+  npmDepsHash = "sha256-V9dDReciUnOAKSSYOwiNqFBxURvLLSfjlW9rITt932A=";
 
   nativeBuildInputs = [
     pkg-config
@@ -63,4 +64,6 @@ buildNpmPackage.override { inherit nodejs; } (finalAttrs: {
     license = licenses.mit;
     platforms = platforms.all;
   };
+
+  passthru.updateScript = nix-update-script { };
 })

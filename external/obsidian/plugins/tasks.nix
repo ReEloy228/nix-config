@@ -7,6 +7,7 @@
   yarnConfigHook,
   yarnBuildHook,
   nodejs_22,
+  nix-update-script,
 }:
 
 let
@@ -54,4 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = licenses.mit;
     platforms = platforms.all;
   };
+
+  passthru.updateScript = nix-update-script { };
 })

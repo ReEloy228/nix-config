@@ -6,11 +6,11 @@
 
 let
   pname = "kryoto-desktop";
-  version = "0.4.1";
+  version = "0.4.2";
 
   src = fetchurl {
     url = "https://github.com/Kryoto-Dev/kryoto-desktop/releases/download/v${version}/Kryoto-Desktop_${version}_amd64.AppImage";
-    hash = "sha256-TY8Xek37bbLBwp01CxypKeoB6uMTyyhZhfUG0yLKjuU=";
+    hash = "sha256-eQMCuIxoYWgVn2WHA4THbXjESaG+36x4zJY8SeMwD2A=";
   };
 
   appimageContents = appimageTools.extractType2 { inherit pname version src; };

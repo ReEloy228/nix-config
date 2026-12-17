@@ -4,6 +4,7 @@
   fetchFromGitHub,
   nodejs_22,
   git,
+  nix-update-script,
 }:
 
 let
@@ -52,4 +53,6 @@ buildNpmPackage.override { inherit nodejs; } (finalAttrs: {
     license = licenses.mit;
     platforms = platforms.all;
   };
+
+  passthru.updateScript = nix-update-script { };
 })

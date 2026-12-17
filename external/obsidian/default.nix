@@ -1,14 +1,14 @@
-{ lib, newScope }:
-lib.makeScope newScope (self: {
-  dataview = self.callPackage ./plugins/dataview.nix { };
-  excalidraw = self.callPackage ./plugins/excalidraw.nix { };
-  kanban = self.callPackage ./plugins/kanban.nix { };
-  ollama-assistant = self.callPackage ./plugins/ollama-assistant.nix { };
-  calendar = self.callPackage ./plugins/calendar.nix { };
-  linter = self.callPackage ./plugins/linter.nix { };
-  tasks = self.callPackage ./plugins/tasks.nix { };
-  advanced-tables = self.callPackage ./plugins/advanced-tables.nix { };
-  rss-dashboard = self.callPackage ./plugins/rss-dashboard.nix { };
-  image-converter = self.callPackage ./plugins/image-converter.nix { };
-  editing-toolbar = self.callPackage ./plugins/editing-toolbar.nix { };
-})
+{ callPackage }:
+{
+  #advanced-tables = callPackage ./plugins/advanced-tables.nix { };
+  calendar = callPackage ./plugins/calendar.nix { };
+  #dataview = callPackage ./plugins/dataview.nix { };
+  #editing-toolbar = callPackage ./plugins/editing-toolbar.nix { };
+  #excalidraw = callPackage ./plugins/excalidraw.nix { };
+  #image-converter = callPackage ./plugins/image-converter.nix { };
+  #kanban = callPackage ./plugins/kanban.nix { };
+  #linter = callPackage ./plugins/linter.nix { };
+  #ollama-assistant = callPackage ./plugins/ollama-assistant.nix { };
+  #rss-dashboard = callPackage ./plugins/rss-dashboard.nix { };
+  #tasks = callPackage ./plugins/tasks.nix { };
+}

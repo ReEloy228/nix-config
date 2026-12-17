@@ -18,7 +18,7 @@
       "splash"
     ];
 
-    initrd.systemd.enable = true;
+    #initrd.systemd.enable = true;
     tmp.cleanOnBoot = true;
   };
 }

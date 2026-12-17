@@ -2,9 +2,9 @@
   description = "Re Eloy Configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
 
     nixpkgs-overlaid = {
       url = "path:./nixpkgs-overlaid";
@@ -19,14 +19,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     waydroid-script.url = "github:casualsnek/waydroid_script";
     zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
 
     quickshell = {
-      #url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
       url = "github:quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
@@ -118,18 +117,21 @@
         zed-extensions.overlays.default
         (final: prev: {
           caelestia-sync = caelestia-stylix-sync.packages.${system}.caelestia-sync;
+          godot-mono-unstable = inputs.nixpkgs-unstable.legacyPackages.${system}.godot-mono;
 
           soundcloud-desktop = final.callPackage ./external/soundcloud-desktop.nix { };
           palera1n = final.callPackage ./external/palera1n.nix { };
           v2raya = final.callPackage ./external/v2raya.nix { };
           yt-dlp = final.callPackage ./external/yt-dlp.nix { };
 
+          obsidianPlugins = final.callPackage ./external/obsidian { };
           kryoto-desktop = final.callPackage ./external/kryoto-desktop.nix { };
         })
       ];
 
       pkgs = import nixpkgs { inherit system overlays; };
 
+      obsidianPlugins = pkgs.obsidianPlugins;
     in
     {
       packages.${system} = {
@@ -141,6 +143,8 @@
           ;
       };
 
+      legacyPackages.${system} = pkgs;
+
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
@@ -151,8 +155,7 @@
           {
             nixpkgs.overlays = overlays;
             home-manager.extraSpecialArgs = {
-              inherit inputs;
-              obsidianPlugins = pkgs.callPackage ./external/obsidian { };
+              inherit inputs obsidianPlugins;
             };
           }
         ];
