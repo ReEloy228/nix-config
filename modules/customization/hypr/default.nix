@@ -2,8 +2,7 @@
 {
   wayland.windowManager.hyprland = {
     enable = true;
-    configType = "hyprlang";
-
+    #configType = "lua";
     systemd.enable = true;
     xwayland.enable = true;
   };

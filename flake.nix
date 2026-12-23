@@ -40,10 +40,10 @@
       inputs.caelestia-cli.follows = "caelestia-cli";
     };
     caelestia-nixos = {
+      #url = "path:/home/user/Projects/caelestia-nixos";
       url = "github:reeloy228/caelestia-nixos";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    caelestia-stylix-sync.url = "github:ReEloy228/caelestia-stylix-sync";
 
     hyprKCS = {
       url = "github:kosa12/hyprKCS";
@@ -56,10 +56,6 @@
         nixpkgs.follows = "nixpkgs";
         home-manager.follows = "home-manager";
       };
-    };
-    serein = {
-      url = "github:ViceVerse-cz/Serein";
-      inputs.nixpkgs.follows = "nixpkgs-overlaid";
     };
     freesmlauncher = {
       url = "github:FreesmTeam/FreesmLauncher";
@@ -97,10 +93,8 @@
       caelestia-cli,
       caelestia-shell,
       caelestia-nixos,
-      caelestia-stylix-sync,
       hyprKCS,
       zen-browser,
-      serein,
       freesmlauncher,
       kopuz,
       artcraft-nix,
@@ -116,8 +110,7 @@
         inputs.artcraft-nix.overlays.default
         zed-extensions.overlays.default
         (final: prev: {
-          caelestia-sync = caelestia-stylix-sync.packages.${system}.caelestia-sync;
-          godot-mono-unstable = inputs.nixpkgs-unstable.legacyPackages.${system}.godot-mono;
+          godot-mono-unstable = inputs.nixpkgs-unstable.legacyPackages.${system}.godot_4_8-mono;
 
           soundcloud-desktop = final.callPackage ./external/soundcloud-desktop.nix { };
           palera1n = final.callPackage ./external/palera1n.nix { };

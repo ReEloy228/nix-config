@@ -29,10 +29,8 @@
       pkgs = import nixpkgs-unstable { inherit system overlays; };
     in
     {
-      # Экспортируем lib для flake-parts
       lib = nixpkgs-unstable.lib;
 
-      # Экспортируем legacyPackages, которые использует Serein
       legacyPackages.${system} = pkgs;
     };
 }
