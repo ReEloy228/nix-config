@@ -122,7 +122,15 @@
         })
       ];
 
-      pkgs = import nixpkgs { inherit system overlays; };
+      pkgs = import nixpkgs {
+        inherit system overlays;
+        config = {
+          allowUnfree = true;
+          permittedInsecurePackages = [
+            "pnpm-10.34.0"
+          ];
+        };
+      };
 
       obsidianPlugins = pkgs.obsidianPlugins;
     in

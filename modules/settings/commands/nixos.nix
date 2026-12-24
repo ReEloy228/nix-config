@@ -19,27 +19,27 @@ let
 in
 {
   programs.fish.shellAliases = {
-    nix-sync = syncCmd;
+    nixos-sync = syncCmd;
 
-    nix-switch = "nix-sync && nix-switch-without-sync";
-    nix-switch-without-sync = "${rebuildCmd} switch ${buildFlags}";
-    nix-switch-warn-trace = "nix-sync && NIX_ABORT_ON_WARN=1 ${rebuildCmd} switch ${buildFlags} --impure --show-trace";
+    nixos-switch = "nixos-sync && nixos-switch-without-sync";
+    nixos-switch-without-sync = "${rebuildCmd} switch ${buildFlags}";
+    nixos-switch-warn-trace = "nixos-sync && NIX_ABORT_ON_WARN=1 ${rebuildCmd} switch ${buildFlags} --impure --show-trace";
 
-    nix-build = "nix-sync && nix-build-without-sync";
-    nix-build-without-sync = "${rebuildCmd} build ${buildFlags}";
-    nix-build-warn-trace = "nix-sync && NIX_ABORT_ON_WARN=1 ${rebuildCmd} build ${buildFlags} --impure --show-trace";
+    nixos-build = "nixos-sync && nixos-build-without-sync";
+    nixos-build-without-sync = "${rebuildCmd} build ${buildFlags}";
+    nixos-build-warn-trace = "nixos-sync && NIX_ABORT_ON_WARN=1 ${rebuildCmd} build ${buildFlags} --impure --show-trace";
 
-    nix-boot = "nix-sync && ${rebuildCmd} boot --flake /etc/nixos#nixos";
-    nix-test = "nix-sync && ${rebuildCmd} test --flake /etc/nixos#nixos";
-    nix-rollback = "${rebuildCmd} switch --rollback";
+    nixos-boot = "nixos-sync && ${rebuildCmd} boot --flake /etc/nixos#nixos";
+    nixos-test = "nixos-sync && ${rebuildCmd} test --flake /etc/nixos#nixos";
+    nixos-rollback = "${rebuildCmd} switch --rollback";
 
-    nix-repair = "${runLimited} nix-store --verify --check-contents --repair";
-    nix-clean = "${runLimited} sh -c 'nix-collect-garbage -d && nix store optimise'";
-    nix-gc = "${runLimited} nix-collect-garbage -d";
-    nix-opt = "${runLimited} nix store optimise";
-    nix-old = "${runLimited} sh -c 'nix-env --delete-generations old && nix-collect-garbage'";
+    nixos-repair = "${runLimited} nix-store --verify --check-contents --repair";
+    nixos-clean = "${runLimited} sh -c 'nix-collect-garbage -d && nix store optimise'";
+    nixos-gc = "${runLimited} nix-collect-garbage -d";
+    nixos-opt = "${runLimited} nix store optimise";
+    nixos-old = "${runLimited} sh -c 'nix-env --delete-generations old && nix-collect-garbage'";
 
-    nix-size = "du -sh /nix/store 2>/dev/null || echo 'Nix store not accessible'";
-    nix-gen = "sudo nix-env --list-generations --profile /nix/var/nix/profiles/system";
+    nixos-size = "du -sh /nix/store 2>/dev/null || echo 'Nix store not accessible'";
+    nixos-gen = "sudo nix-env --list-generations --profile /nix/var/nix/profiles/system";
   };
 }
