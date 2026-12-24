@@ -12,22 +12,22 @@ from pathlib import Path
 # Порядок base16: base00..base0F
 # Для каждого слота — список возможных ключей (первый найденный используется).
 SLOT_CANDIDATES = [
-    ["background", "surface", "base"],                                # base00
-    ["surfaceContainerLowest", "surfaceContainerLow", "mantle"],      # base01
-    ["surfaceContainer", "surfaceContainerHigh", "overlay0"],         # base02
-    ["outlineVariant", "overlay1"],                                   # base03
-    ["onSurfaceVariant", "subtext1"],                                 # base04
-    ["onSurface", "text"],                                            # base05
-    ["rosewater"],                                                    # base06
-    ["tertiaryPaletteKeyColour", "tertiary_paletteKeyColor"],         # base07
-    ["red"],                                                          # base08
-    ["sapphire"],                                                     # base09
-    ["blue"],                                                         # base0A
-    ["tertiary"],                                                     # base0B
-    ["primaryContainer"],                                             # base0C
-    ["primary"],                                                      # base0D
-    ["surfaceTint", "primaryPaletteKeyColour", "lavender", "mauve", "pink"],  # base0E
-    ["flamingo"],                                                     # base0F
+    ["background"],               # base00
+    ["surfaceContainer"],         # base01
+    ["surfaceContainerHigh"],     # base02
+    ["outlineVariant"],           # base03
+    ["onSurfaceVariant"],         # base04
+    ["onSurface"],                # base05
+    ["primary"],                  # base06
+    ["secondary"],                # base07
+    ["red"],                      # base08
+    ["sapphire"],                 # base09
+    ["blue"],                     # base0A
+    ["tertiary"],                 # base0B
+    ["primaryContainer"],         # base0C
+    ["primary"],                  # base0D
+    ["primaryPaletteKeyColour"],  # base0E
+    ["flamingo"],                 # base0F
 ]
 
 BASE16_KEYS = [
