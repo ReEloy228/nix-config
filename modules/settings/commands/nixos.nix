@@ -15,19 +15,21 @@ let
 
   buildFlags = "-K --cores=2 --max-jobs=2";
   rebuildCmd = "${runLimited} nixos-rebuild";
-  syncCmd = "sudo python3 /etc/nixos/system/scripts/sync/sync.py /home/user/Projects/nixos-config --ignore-file /etc/nixos/system/scripts/sync/sync.ignore --dontsync-file /etc/nixos/system/scripts/sync/dontsync.ignore";
+  syncCmd =  "sudo python3 /etc/nixos/system/scripts/sync/sync.py /home/user/Projects/nixos-config --ignore-file /etc/nixos/system/scripts/sync/sync.ignore --dontsync-file /etc/nixos/system/scripts/sync/dontsync.ignore";
+  themeCmd = "sudo -E python3 /etc/nixos/system/scripts/caelestia-theme/theme_generator.py /etc/nixos/system/software/customize/stylix/caelestia-theme.yaml";
 in
 {
   programs.fish.shellAliases = {
     nixos-sync = syncCmd;
+    nixos-theme-sync = themeCmd;
 
     nixos-switch = "nixos-sync && nixos-switch-without-sync";
-    nixos-switch-without-sync = "${rebuildCmd} switch ${buildFlags}";
-    nixos-switch-warn-trace = "nixos-sync && NIX_ABORT_ON_WARN=1 ${rebuildCmd} switch ${buildFlags} --impure --show-trace";
+    nixos-switch-without-sync = "nixos-theme-sync && ${rebuildCmd} switch ${buildFlags}";
+    nixos-switch-warn-trace = "nixos-sync && nixos-theme-sync && NIX_ABORT_ON_WARN=1 ${rebuildCmd} switch ${buildFlags} --impure --show-trace";
 
     nixos-build = "nixos-sync && nixos-build-without-sync";
-    nixos-build-without-sync = "${rebuildCmd} build ${buildFlags}";
-    nixos-build-warn-trace = "nixos-sync && NIX_ABORT_ON_WARN=1 ${rebuildCmd} build ${buildFlags} --impure --show-trace";
+    nixos-build-without-sync = "nixos-theme-sync && ${rebuildCmd} build ${buildFlags}";
+    nixos-build-warn-trace = "nixos-sync && nixos-theme-sync && NIX_ABORT_ON_WARN=1 ${rebuildCmd} build ${buildFlags} --impure --show-trace";
 
     nixos-boot = "nixos-sync && ${rebuildCmd} boot --flake /etc/nixos#nixos";
     nixos-test = "nixos-sync && ${rebuildCmd} test --flake /etc/nixos#nixos";

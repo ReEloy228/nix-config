@@ -1,15 +1,14 @@
 { inputs, lib, ... }:
 let
   customOverlay = final: prev: {
-    godot-mono-unstable =
-      inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.godot_4_8-mono;
-
+    godot-mono-unstable = inputs.nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.godot_4_8-mono;
     soundcloud-desktop = final.callPackage ../external/soundcloud-desktop.nix { };
-    palera1n           = final.callPackage ../external/palera1n.nix { };
-    v2raya             = final.callPackage ../external/v2raya.nix { };
-    yt-dlp             = final.callPackage ../external/yt-dlp.nix { };
-    obsidianPlugins    = final.callPackage ../external/obsidian { };
-    kryoto-desktop     = final.callPackage ../external/kryoto-desktop.nix { };
+    palera1n = final.callPackage ../external/palera1n.nix { };
+    v2raya = final.callPackage ../external/v2raya.nix { };
+    yt-dlp = final.callPackage ../external/yt-dlp.nix { };
+    obsidianPlugins = final.callPackage ../external/obsidian { };
+    kryoto-desktop = final.callPackage ../external/kryoto-desktop.nix { };
+    serein = final.callPackage ../external/serein.nix { };
   };
 in
 {
