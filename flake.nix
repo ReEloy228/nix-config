@@ -6,13 +6,7 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
 
-    nixpkgs-overlaid = {
-      url = "path:./nixpkgs-overlaid";
-      inputs = {
-        nixpkgs-unstable.follows = "nixpkgs-unstable";
-        rust-overlay.follows = "rust-overlay";
-      };
-    };
+    flake-parts.url = "github:hercules-ci/flake-parts";
 
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
@@ -40,7 +34,6 @@
       inputs.caelestia-cli.follows = "caelestia-cli";
     };
     caelestia-nixos = {
-      #url = "path:/home/user/Projects/caelestia-nixos";
       url = "github:reeloy228/caelestia-nixos";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
@@ -78,88 +71,15 @@
     };
   };
 
-  outputs =
-    {
-      self,
-      nixpkgs,
-      nixpkgs-unstable,
-      home-manager,
-      rust-overlay,
-      stylix,
-      nix-flatpak,
-      waydroid-script,
-      zapret-discord-youtube,
-      quickshell,
-      caelestia-cli,
-      caelestia-shell,
-      caelestia-nixos,
-      hyprKCS,
-      zen-browser,
-      freesmlauncher,
-      kopuz,
-      artcraft-nix,
-      effectcraft,
-      zed-extensions,
-      ...
-    }@inputs:
-    let
-      system = "x86_64-linux";
+  outputs = inputs@{ flake-parts, ... }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [ "x86_64-linux" ];
 
-      overlays = [
-        inputs.rust-overlay.overlays.default
-        inputs.artcraft-nix.overlays.default
-        zed-extensions.overlays.default
-        (final: prev: {
-          godot-mono-unstable = inputs.nixpkgs-unstable.legacyPackages.${system}.godot_4_8-mono;
-
-          soundcloud-desktop = final.callPackage ./external/soundcloud-desktop.nix { };
-          palera1n = final.callPackage ./external/palera1n.nix { };
-          v2raya = final.callPackage ./external/v2raya.nix { };
-          yt-dlp = final.callPackage ./external/yt-dlp.nix { };
-
-          obsidianPlugins = final.callPackage ./external/obsidian { };
-          kryoto-desktop = final.callPackage ./external/kryoto-desktop.nix { };
-        })
+      imports = [
+        ./flake-modules/overlays.nix
+        ./flake-modules/nixpkgs.nix
+        ./flake-modules/packages.nix
+        ./flake-modules/nixos.nix
       ];
-
-      pkgs = import nixpkgs {
-        inherit system overlays;
-        config = {
-          allowUnfree = true;
-          permittedInsecurePackages = [
-            "pnpm-10.34.0"
-          ];
-        };
-      };
-
-      obsidianPlugins = pkgs.obsidianPlugins;
-    in
-    {
-      packages.${system} = {
-        inherit (pkgs)
-          v2raya
-          palera1n
-          kryoto-desktop
-          soundcloud-desktop
-          ;
-      };
-
-      legacyPackages.${system} = pkgs;
-
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = {
-          inherit nixpkgs inputs self;
-        };
-        modules = [
-          ./configuration.nix
-          {
-            nixpkgs.overlays = overlays;
-            home-manager.extraSpecialArgs = {
-              inherit inputs obsidianPlugins;
-            };
-          }
-        ];
-      };
     };
 }

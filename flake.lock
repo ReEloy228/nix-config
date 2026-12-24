@@ -365,6 +365,24 @@
     },
     "flake-parts": {
       "inputs": {
+        "nixpkgs-lib": "nixpkgs-lib"
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_2": {
+      "inputs": {
         "nixpkgs-lib": [
           "stylix",
           "nixpkgs"
@@ -679,24 +697,20 @@
         "url": "https://channels.nixos.org/nixpkgs-26.11/nixexprs.tar.zst"
       }
     },
-    "nixpkgs-overlaid": {
-      "inputs": {
-        "nixpkgs-unstable": [
-          "nixpkgs-unstable"
-        ],
-        "rust-overlay": [
-          "rust-overlay"
-        ]
-      },
+    "nixpkgs-lib": {
       "locked": {
-        "path": "./nixpkgs-overlaid",
-        "type": "path"
+        "lastModified": 1795928076,
+        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
+        "type": "github"
       },
       "original": {
-        "path": "./nixpkgs-overlaid",
-        "type": "path"
-      },
-      "parent": []
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
     },
     "nixpkgs-unstable": {
       "locked": {
@@ -885,13 +899,13 @@
         "caelestia-nixos": "caelestia-nixos",
         "caelestia-shell": "caelestia-shell_3",
         "effectcraft": "effectcraft",
+        "flake-parts": "flake-parts",
         "freesmlauncher": "freesmlauncher",
         "home-manager": "home-manager",
         "hyprKCS": "hyprKCS",
         "kopuz": "kopuz",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_3",
-        "nixpkgs-overlaid": "nixpkgs-overlaid",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "quickshell": "quickshell_3",
         "rust-overlay": "rust-overlay_2",
@@ -971,7 +985,7 @@
         "base16-helix": "base16-helix",
         "base16-vim": "base16-vim",
         "firefox-gnome-theme": "firefox-gnome-theme",
-        "flake-parts": "flake-parts",
+        "flake-parts": "flake-parts_2",
         "gnome-shell": "gnome-shell",
         "nixpkgs": "nixpkgs_4",
         "nur": "nur",
