@@ -1,4 +1,9 @@
-{ config, lib, inputs, ... }:
+{
+  config,
+  lib,
+  inputs,
+  ...
+}:
 
 let
   partsDir = ./_parts;
@@ -7,11 +12,11 @@ let
   keybinds = import (partsDir + "/keybinds") { inherit lib vars hl; };
 
   extraLua = lib.concatStringsSep "\n\n" [
-    (import (partsDir + "/monitors.nix")    { inherit lib; })
-    (import (partsDir + "/env.nix")         { inherit vars; })
+    (import (partsDir + "/monitors.nix") { inherit lib; })
+    (import (partsDir + "/env.nix") { inherit vars; })
     (import (partsDir + "/config/animations.nix") { inherit lib; })
-    (import (partsDir + "/rules")           { inherit lib vars; })
-    (import (partsDir + "/gestures.nix")    { inherit vars; })
+    (import (partsDir + "/rules") { inherit lib vars; })
+    (import (partsDir + "/gestures.nix") { inherit vars; })
     keybinds.extraLua
     ''
       hl.on("config.reloaded", function()
