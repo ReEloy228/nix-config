@@ -11,7 +11,7 @@ let
     hash = "sha256-ChycF881s+/UCQa4PXPEnuYkLs3V3ABwZG4lrGUDfKg=";
   };
 
-  appimageContents = pkgs.appimageTools.extractType2 {
+  appimageContents = pkgs.appimageTools.extract {
     inherit pname version src;
   };
 in

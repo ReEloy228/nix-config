@@ -44,7 +44,7 @@ def setup_logging(verbosity: int, quiet: bool) -> None:
 
     logging.basicConfig(
         level=level,
-        format="%(asctime)s [%(levelname)-7s] %(message)s",
+        format="%(asctime)s [%(levelname)s] %(message)s",
         datefmt="%H:%M:%S",
         stream=sys.stderr,
     )
@@ -249,7 +249,7 @@ def sync(src: str, tgt: str, ignore_patterns, dontsync_patterns, dry_run: bool) 
     cleanup_empty_dirs(tgt, dry_run=dry_run)
 
     logger.info(
-        "Итог: создано=%d, обновлено=%d, удалено=%d, пропущено(dontsync)=%d, без изменений=%d",
+        "Summary: created=%d, updated=%d, deleted=%d, skipped(dontsync)=%d, unchanged=%d",
         created, updated, deleted, skipped, unchanged,
     )
 
