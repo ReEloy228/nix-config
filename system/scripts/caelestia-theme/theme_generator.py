@@ -26,7 +26,7 @@ SLOT_CANDIDATES = [
     ["tertiary"],                 # base0B
     ["primaryContainer"],         # base0C
     ["primary"],                  # base0D
-    ["primaryPaletteKeyColour"],  # base0E
+    ["primaryFixed"],             # base0E
     ["flamingo"],                 # base0F
 ]
 

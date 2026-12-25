@@ -9,6 +9,14 @@ let
     obsidianPlugins = final.callPackage ../external/obsidian { };
     kryoto-desktop = final.callPackage ../external/kryoto-desktop.nix { };
     serein = final.callPackage ../external/serein.nix { };
+    caelestia-shell = prev.caelestia-shell.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        for f in $(find share/caelestia-shell -name '*.qml'); do
+          substituteInPlace "$f" \
+            --replace-fail 'asynchronous: true' 'asynchronous: false'
+        done
+      '';
+    });
   };
 in
 {

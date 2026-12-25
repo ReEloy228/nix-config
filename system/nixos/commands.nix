@@ -18,7 +18,7 @@ let
 
   rebuildCmd = "${runLimited} nixos-rebuild --flake /etc/nixos#nixos";
   syncCmd = "sudo python3 /etc/nixos/system/scripts/sync/sync.py /home/user/Projects/nixos-config --ignore-file /etc/nixos/system/scripts/sync/sync.ignore --dontsync-file /etc/nixos/system/scripts/sync/dontsync.ignore";
-  themeCmd = "sudo --preserve-env=DOTNET_ROOT python3 /etc/nixos/system/scripts/caelestia-theme/theme_generator.py /etc/nixos/system/software/customize/stylix/caelestia-theme.yaml";
+  themeCmd = "sudo -E python3 /etc/nixos/system/scripts/caelestia-theme/theme_generator.py /etc/nixos/system/software/customize/stylix/caelestia-theme.yaml";
 in
 {
   programs.fish.shellAliases = {
@@ -29,7 +29,7 @@ in
     nixos-switch-without-sync = "nixos-theme-sync && ${rebuildCmd} switch ${buildFlags}";
 
     nixos-switch-warn-trace =
-      "nixos-sync && nixos-theme-sync && "
+      "sudo nixos-sync && nixos-theme-sync && "
       + "${rebuildCmd} switch ${buildFlags} --impure --show-trace "
       + "NIX_ABORT_ON_WARN=1";
 
