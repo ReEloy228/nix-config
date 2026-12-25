@@ -26,7 +26,9 @@ let
           fullPath = dir + "/${name}";
         in
         if type == "directory" then
-          importRecursive fullPath
+          # Служебные папки не являются модулями
+          if name == "_parts" then [ ]
+          else importRecursive fullPath
         else if match ".*\\.nix" name != null && !(elem name excludeFiles) then
           [ fullPath ]
         else
@@ -35,7 +37,7 @@ let
     concatLists (map processEntry (attrNames entries));
 
   systemModules = (if builtins.pathExists ./system then importRecursive ./system else [ ]);
-  homeModules = if builtins.pathExists ./modules then importRecursive ./modules else [ ];
+  homeModules   = if builtins.pathExists ./modules then importRecursive ./modules else [ ];
 
   homeManagerModule = {
     home-manager.users.user = {

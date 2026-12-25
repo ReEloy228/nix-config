@@ -8,6 +8,8 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
+    hypr-lua.url = "github:SatelliteDish/hypr-lua";
+
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -16,23 +18,28 @@
     stylix.url = "github:nix-community/stylix/release-26.11";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+
     waydroid-script.url = "github:casualsnek/waydroid_script";
+
     zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
 
     quickshell = {
       url = "github:quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
     caelestia-cli = {
       url = "github:caelestia-dots/cli";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.quickshell.follows = "quickshell";
       inputs.caelestia-cli.follows = "caelestia-cli";
     };
+
     caelestia-nixos = {
       url = "github:reeloy228/caelestia-nixos";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -50,10 +57,12 @@
         home-manager.follows = "home-manager";
       };
     };
+
     freesmlauncher = {
       url = "github:FreesmTeam/FreesmLauncher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     kopuz.url = "github:temidaradev/kopuz";
 
     artcraft-nix = {
@@ -65,6 +74,7 @@
       url = "github:storytold/effectcraft";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     zed-extensions = {
       url = "github:DuskSystems/nix-zed-extensions";
       inputs.nixpkgs.follows = "nixpkgs";

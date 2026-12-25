@@ -478,6 +478,21 @@
         "type": "github"
       }
     },
+    "hypr-lua": {
+      "locked": {
+        "lastModified": 1781852514,
+        "narHash": "sha256-WUbwdcssnMS6TSu4rvb1ILMftUJdgKWMcTib/EHXmyU=",
+        "owner": "SatelliteDish",
+        "repo": "hypr-lua",
+        "rev": "1b845f4ad359d4bbef5e5052094dabb7f99f328a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SatelliteDish",
+        "repo": "hypr-lua",
+        "type": "github"
+      }
+    },
     "hyprKCS": {
       "inputs": {
         "nixpkgs": [
@@ -902,6 +917,7 @@
         "flake-parts": "flake-parts",
         "freesmlauncher": "freesmlauncher",
         "home-manager": "home-manager",
+        "hypr-lua": "hypr-lua",
         "hyprKCS": "hyprKCS",
         "kopuz": "kopuz",
         "nix-flatpak": "nix-flatpak",
