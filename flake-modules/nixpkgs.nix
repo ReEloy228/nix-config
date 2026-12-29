@@ -6,7 +6,9 @@
       overlays = [ self.overlays.default ];
       config = {
         allowUnfree = true;
-        permittedInsecurePackages = [ "pnpm-10.34.0" ];
+        permittedInsecurePackages = [
+          "pnpm-10.34.0"
+        ];
       };
     };
   };

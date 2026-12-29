@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 sync.py — синхронизация директории с /etc/nixos.
 
@@ -40,7 +39,7 @@ def setup_logging(verbosity: int, quiet: bool) -> None:
     elif verbosity == 1:
         level = logging.DEBUG
     else:
-        level = logging.DEBUG  # -vv и выше = максимально подробно
+        level = logging.DEBUG
 
     logging.basicConfig(
         level=level,

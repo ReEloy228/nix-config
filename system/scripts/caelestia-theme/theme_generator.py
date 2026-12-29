@@ -9,8 +9,6 @@ import json
 import sys
 from pathlib import Path
 
-# Порядок base16: base00..base0F
-# Для каждого слота — список возможных ключей (первый найденный используется).
 SLOT_CANDIDATES = [
     ["background"],               # base00
     ["surfaceContainer"],         # base01

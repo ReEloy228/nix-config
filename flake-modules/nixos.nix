@@ -2,6 +2,7 @@
 let
   system = "x86_64-linux";
   obsidianPlugins = withSystem system ({ pkgs, ... }: pkgs.obsidianPlugins);
+  insecureAllowed = [ "pnpm-10.34.0" ];
 in
 {
   flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
@@ -18,7 +19,9 @@ in
         nixpkgs.overlays = [ self.overlays.default ];
         nixpkgs.config = {
           allowUnfree = true;
-          permittedInsecurePackages = [ "pnpm-10.34.0" ];
+          allowInsecurePredicate = pkg:
+            (builtins.match "ventoy.*" (pkg.pname or pkg.name or "") != null)
+            || (builtins.elem (pkg.name or "") insecureAllowed);
         };
         home-manager.extraSpecialArgs = {
           inherit inputs obsidianPlugins;

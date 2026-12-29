@@ -26,7 +26,6 @@ let
           fullPath = dir + "/${name}";
         in
         if type == "directory" then
-          # Служебные папки не являются модулями
           if name == "_parts" then [ ]
           else importRecursive fullPath
         else if match ".*\\.nix" name != null && !(elem name excludeFiles) then

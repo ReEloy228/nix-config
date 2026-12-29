@@ -19,7 +19,6 @@ buildNpmPackage (finalAttrs: {
   npmDepsHash = "sha256-O38//YK6UQmbZDX6JLWj/Nwnzm1ylbNzQioGOCLLsa0=";
   npmPackFlags = [ "--ignore-scripts" ];
 
-  # Нужно, если npm ругается на права к кэшу
   makeCacheWritable = true;
 
   installPhase = ''

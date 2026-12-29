@@ -216,11 +216,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798167450,
-        "narHash": "sha256-ZQLHvvc2qKuNndE/PyvGMEip+JrpxcbS6W2DCP982CM=",
+        "lastModified": 1798538118,
+        "narHash": "sha256-57aVkU0ksJdgJFxKkaMFDRArYJFhfj/8r11GHOGLxDg=",
         "owner": "reeloy228",
         "repo": "caelestia-nixos",
-        "rev": "d22ada3664c2ce3e3e98eeab4f09a34da8a0492b",
+        "rev": "52cc1b049ac02ea74978a38728ef2b5623c95e28",
         "type": "github"
       },
       "original": {

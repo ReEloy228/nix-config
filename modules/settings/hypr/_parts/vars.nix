@@ -1,22 +1,22 @@
 { config, ... }:
 let
-  c = config.lib.stylix.colors;
+  colors = config.lib.stylix.colors;
+  cursor = config.stylix.cursor;
 in
 {
-  activeWindowBorderColour = "rgba(${c.base0D}e6)";
-  inactiveWindowBorderColour = "rgba(${c.base03}11)";
-  shadowColour = "rgba(${c.base00}d4)";
-  backgroundColor = "rgb(${c.base02})";
+  activeWindowBorderColour = "rgba(${colors.base0D}e6)";
+  inactiveWindowBorderColour = "rgba(${colors.base03}11)";
+  shadowColour = "rgba(${colors.base00}d4)";
+  backgroundColor = "rgb(${colors.base02})";
 
-  # ── Приложения ──
   terminal = "foot";
-  browser = "firefox";
-  editor = "codium";
-  fileExplorer = "thunar";
+  browser = "zen-beta";
+  editor = "zeditor";
+  fileExplorer = "foot yazi";
 
   # ── Input ──
-  cursorSize = 24;
-  cursorTheme = "Sweet-cursors";
+  cursorSize = cursor.size;
+  cursorTheme = cursor.name;
   kbOptions = "grp:caps_toggle";
   touchpadDisableTyping = true;
   touchpadScrollFactor = 0.3;
@@ -41,8 +41,8 @@ in
 
   # ── Shadow ──
   shadowEnabled = true;
-  shadowRange = 20;
-  shadowRenderPower = 3;
+  shadowRange = 10;
+  shadowRenderPower = 2;
 
   # ── Media ──
   volumeStep = 10;

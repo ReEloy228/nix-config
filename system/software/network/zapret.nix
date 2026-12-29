@@ -4,14 +4,13 @@
 
   services.zapret-discord-youtube = {
     enable = true;
-    configName = "general (ALT12)";
+    configName = "general (ALT13)";
 
     gameFilter = "all";
     ipv6 = false;
     youtubeWs = "disabled";
 
     listGeneral = [
-      #Roblox
       "roblox.com"
       "rbxcdn.com"
       "tr.rbxcdn.com"
@@ -19,14 +18,14 @@
       "assetdelivery.roblox.com"
       "https://roblox.com"
       "rbxtrk.com"
-      #GitHub
+
       "github.com"
       "api.github.com"
       "https://githubusercontent.com"
       "https://githubusercontent.com"
       "https://github.com"
       "githubassets.com"
-      #Other
+
       "cache.nixos.org"
       "cpan.metacpan.org"
     ];
