@@ -1,13 +1,18 @@
 { config, ... }:
 let
   colors = config.lib.stylix.colors;
+  opacity = config.stylix.opacity;
   cursor = config.stylix.cursor;
+  font = config.stylix.fonts.monospace.name;
+  fontsize = config.stylix.fonts.sizes.applications;
 in
 {
   activeWindowBorderColour = "rgba(${colors.base0D}e6)";
   inactiveWindowBorderColour = "rgba(${colors.base03}11)";
   shadowColour = "rgba(${colors.base00}d4)";
   backgroundColor = "rgb(${colors.base02})";
+  fontFamily = font;
+  fontSize = fontsize;
 
   terminal = "foot";
   browser = "zen-beta";
@@ -28,7 +33,7 @@ in
   workspaceGaps = 20;
   windowRounding = 10;
   singleWindowGapsOut = 20;
-  windowOpacity = 0.95;
+  windowOpacity = opacity.desktop;
 
   # ── Blur ──
   blurEnabled = true;

@@ -5,7 +5,7 @@
   hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
   hl.env("XCURSOR_THEME", "${vars.cursorTheme}")
   hl.env("XCURSOR_SIZE", "${toString vars.cursorSize}")
-  hl.env("GDK_BACKEND", "wayland,x11")
+  hl.env("GDK_BACKEND", "wayland,x11,*")
   hl.env("QT_QPA_PLATFORM", "wayland;xcb")
   hl.env("SDL_VIDEODRIVER", "wayland,x11,windows")
   hl.env("CLUTTER_BACKEND", "wayland")

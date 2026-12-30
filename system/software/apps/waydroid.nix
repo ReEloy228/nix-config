@@ -5,7 +5,6 @@
 }:
 {
   virtualisation.waydroid.enable = true;
-
   virtualisation.waydroid.package = pkgs.waydroid-nftables;
 
   networking.firewall.trustedInterfaces = [ "waydroid0" ];
@@ -18,5 +17,9 @@
   environment.systemPackages = [
     inputs.waydroid-script.packages.${pkgs.stdenv.hostPlatform.system}.waydroid_script
     pkgs.waydroid-helper
+    pkgs.android-tools
   ];
+  systemd.packages = [ pkgs.waydroid-helper ];
+  systemd.services.waydroid-mount.wantedBy = [ "multi-user.target" ];
+  users.users.user.extraGroups = [ "adbusers" ];
 }

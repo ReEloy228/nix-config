@@ -17,6 +17,15 @@ let
         done
       '';
     });
+    waydroid-helper = prev.waydroid-helper.overrideAttrs (oldAttrs: {
+      postPatch = (oldAttrs.postPatch or "") + ''
+        substituteInPlace waydroid_helper/controller/app/window.py \
+          --replace-fail "width = self.get_allocated_width()" "width = 1920" \
+          --replace-fail "height = self.get_allocated_height()" "height = 1080"
+      '';
+    });
+    hyprkbm = inputs.hyprkbm.packages.${prev.stdenv.hostPlatform.system}.hyprkbm;
+    quickshell = inputs.quickshell.packages.${prev.stdenv.hostPlatform.system}.default;
   };
 in
 {

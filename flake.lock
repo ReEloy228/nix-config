@@ -97,11 +97,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797798149,
-        "narHash": "sha256-CCj+oauwhaqErATTdV/k12QwmFD+jPUxW0u8aKbmV/A=",
+        "lastModified": 1798545679,
+        "narHash": "sha256-tN7mr9EXae0mFllTU8vPE6NvdNpMirLF/DdcGTwQEkk=",
         "owner": "caelestia-dots",
         "repo": "cli",
-        "rev": "979a5e79299cbd4144f59435c1754093f85f9a8b",
+        "rev": "b81a8da3e274355e629bc597083f7ad1df1676e7",
         "type": "github"
       },
       "original": {
@@ -246,11 +246,11 @@
         "quickshell": "quickshell"
       },
       "locked": {
-        "lastModified": 1797795699,
-        "narHash": "sha256-OJRURmXbum1oGCTtSeZ/OqyQQDcilNJZ8Ke6sbQxZDQ=",
+        "lastModified": 1798305616,
+        "narHash": "sha256-i0q2PFcRQ8qfy7Tz2SYCEDgXiB6Bl/zHJohap1UDguM=",
         "owner": "caelestia-dots",
         "repo": "shell",
-        "rev": "dd7414e21f7185ac0c4b1bea15b7beb9cff9ff91",
+        "rev": "84a08ca45e2e9d1ad65080a50048d206e61a2804",
         "type": "github"
       },
       "original": {
@@ -299,11 +299,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798036089,
-        "narHash": "sha256-cR6WnjSEf58YkN/xT3tfjFxn1fwh/Moc04xDMc2SEvk=",
+        "lastModified": 1798545673,
+        "narHash": "sha256-/+pbO5lSpoL56tK2fXYSx3TBX1bz+Hs1HtW9k+6N/5c=",
         "owner": "caelestia-dots",
         "repo": "shell",
-        "rev": "6dfba1227ff4fa018c9e45ab60b7d2467c2a4de1",
+        "rev": "3204a60813ba8cd9b1218f6e2a245b40efde5515",
         "type": "github"
       },
       "original": {
@@ -493,23 +493,23 @@
         "type": "github"
       }
     },
-    "hyprKCS": {
+    "hyprkbm": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1778336797,
-        "narHash": "sha256-PVqOgIx3MxBV1digU3nZzM8FFfIebpml4UqWpNj9jEo=",
-        "owner": "kosa12",
-        "repo": "hyprKCS",
-        "rev": "6319243ebf8da4b8456f49d36f07b5c24e032548",
+        "lastModified": 1793198686,
+        "narHash": "sha256-xSuCuSB3Dq5VNV7WIdxwyA0mClbJ7JHLVFaVOr1kCF4=",
+        "owner": "phos-org",
+        "repo": "hyprKBM",
+        "rev": "94558a71d1ea23c496aba5b39167b5b094fcbf15",
         "type": "github"
       },
       "original": {
-        "owner": "kosa12",
-        "repo": "hyprKCS",
+        "owner": "phos-org",
+        "repo": "hyprKBM",
         "type": "github"
       }
     },
@@ -858,11 +858,11 @@
         "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
         "revCount": 879,
         "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+        "url": "https://git.outfoxxed.me/quickshell/quickshell"
       },
       "original": {
         "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+        "url": "https://git.outfoxxed.me/quickshell/quickshell"
       }
     },
     "quickshell_2": {
@@ -918,7 +918,7 @@
         "freesmlauncher": "freesmlauncher",
         "home-manager": "home-manager",
         "hypr-lua": "hypr-lua",
-        "hyprKCS": "hyprKCS",
+        "hyprkbm": "hyprkbm",
         "kopuz": "kopuz",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_3",

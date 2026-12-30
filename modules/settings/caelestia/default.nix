@@ -1,4 +1,5 @@
 {
+  pkgs,
   inputs,
   lib,
   ...
@@ -22,5 +23,10 @@
     };
     foot.enable = lib.mkForce false;
     btop.enable = lib.mkForce false;
+  };
+
+  programs.quickshell = {
+    enable = true;
+    package = pkgs.quickshell;
   };
 }

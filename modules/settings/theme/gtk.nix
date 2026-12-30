@@ -1,5 +1,6 @@
 { config, lib, ... }:
 {
+  stylix.targets.gtk.enable = true;
   gtk = {
     iconTheme = {
       package = lib.mkForce config.stylix.icons.package;
@@ -13,4 +14,7 @@
       size = lib.mkForce config.stylix.cursor.size;
     };
   };
+
+  xdg.configFile."gtk-3.0/gtk.css".force = true;
+  xdg.configFile."gtk-4.0/gtk.css".force = true;
 }

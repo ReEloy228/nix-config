@@ -15,7 +15,12 @@
     targets.gnome.enable = true;
     targets.gtk.enable = true;
 
-    opacity.popups = 0.8;
+    opacity =
+    {
+      desktop = 1.0;
+      terminal = 1.0;
+      popups = 1.0;
+    };
 
     cursor = {
       package = pkgs.apple-cursor;

@@ -9,8 +9,7 @@ in
   programs.caelestia-dots.caelestia.shell.settings.general = {
     apps = {
       playback.__override = [ "mpv" ];
-      explorer.__override = [ "yazi" ];
-
+      explorer.__override = [ "foot yazi" ];
       terminal.__override = [ "foot" ];
     };
     idle = {

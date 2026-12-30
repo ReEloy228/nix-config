@@ -8,8 +8,8 @@
         locked_active = vars.activeWindowBorderColour;
         locked_inactive = vars.inactiveWindowBorderColour;
       };
-      font_family = "JetBrains Mono NF";
-      font_size = 15;
+      font_family = vars.fontFamily;
+      font_size = vars.fontSize;
       gaps_in = 3;
       gaps_out = 3;
       gradient_round_only_edges = false;

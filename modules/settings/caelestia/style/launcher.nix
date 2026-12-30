@@ -5,7 +5,6 @@
       actions = true;
       apps = true;
       schemes = true;
-      variants = true;
       wallpapers = true;
     };
   };

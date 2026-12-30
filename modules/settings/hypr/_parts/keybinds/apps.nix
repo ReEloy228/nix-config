@@ -34,7 +34,7 @@
   }
   {
     key = "SUPER + F1";
-    handler = hl.dsp.exec_cmd "hyprkcs";
+    handler = hl.dsp.exec_cmd "hyprkbm";
   }
   {
     key = "SUPER + SPACE";

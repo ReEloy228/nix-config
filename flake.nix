@@ -45,8 +45,8 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    hyprKCS = {
-      url = "github:kosa12/hyprKCS";
+    hyprkbm = {
+      url = "github:phos-org/hyprKBM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
