@@ -18,13 +18,13 @@
 }:
 let
   pname = "v2raya";
-  version = "2.5.13";
+  version = "2.5.18";
 
   src = fetchFromGitHub {
     owner = "v2rayA";
     repo = "v2rayA";
     tag = "v${version}";
-    hash = "sha256-LNBcGznrs2CcA5L6ENzw2kvtBi/+G1kGseK4dElh/WA=";
+    hash = "sha256-3YRyIh4k1WFBH/VD3O8Naa+DekoWbtKd+CObqfbjPdQ=";
     postFetch = "sed -i -e 's/npmmirror/yarnpkg/g' $out/gui/yarn.lock";
   };
 
@@ -35,7 +35,7 @@ let
 
     offlineCache = fetchYarnDeps {
       yarnLock = "${src}/gui/yarn.lock";
-      hash = "sha256-6Yjlkfb43JbxtOeiOBdBLYsTCyHwlUHlcvLDnlWJx/k=";
+      hash = "sha256-vxvvB4xvOiACX3kgY8DEVtnNo3CNoLOtpoouPFTCZ68=";
     };
 
     env.OUTPUT_DIR = placeholder "out";
@@ -61,7 +61,7 @@ let
 
     sourceRoot = "${src.name}/core";
 
-    vendorHash = "sha256-0jMl0unNB5Atau+yKO7n4bR/Y1qzOKSG16S0Cu4lDz8=";
+    vendorHash = "sha256-+qPqtsLScL0UafNnwQK2+bS5g+4KzkabU/Q0kOCpnU8=";
 
     ldflags = [
       "-s"

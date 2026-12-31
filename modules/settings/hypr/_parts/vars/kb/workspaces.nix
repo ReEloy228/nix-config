@@ -5,9 +5,9 @@
       to = "CTRL + SUPER + SHIFT + S";
       out = "CTRL + SHIFT + ALT + S";
     };
-    next = "SUPER + Page_Up";
-    prev = "SUPER + Page_Down";
+    next = "SUPER + D";
+    prev = "SUPER + A";
     go_to = "SUPER";
-    move_to = "SUPER + ALT";
+    move_to = "SUPER + CTRL";
   };
 }

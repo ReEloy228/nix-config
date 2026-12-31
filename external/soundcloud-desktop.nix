@@ -1,14 +1,15 @@
 {
   pkgs ? import <nixpkgs> { },
+  nix-update-script,
 }:
 
 let
   pname = "soundcloud-desktop";
-  version = "9.1.0";
+  version = "10.3.0";
 
   src = pkgs.fetchurl {
-    url = "https://github.com/zxcloli666/SoundCloud-Desktop/releases/download/${version}/soundcloud-desktop_${version}_amd64.AppImage";
-    hash = "sha256-ChycF881s+/UCQa4PXPEnuYkLs3V3ABwZG4lrGUDfKg=";
+    url = "https://github.com/zxcloli666/SoundCloud-Desktop/releases/download/${version}/soundcloud-desktop_amd64.AppImage";
+    hash = "sha256-4UYkJLMRuF/YDoo6cyOFVxTihyMol9npCeayMKUXbuw=";
   };
 
   appimageContents = pkgs.appimageTools.extract {
@@ -17,6 +18,8 @@ let
 in
 pkgs.appimageTools.wrapType2 {
   inherit pname version src;
+
+  passthru.updateScript = nix-update-script { };
 
   extraPkgs =
     pkgs: with pkgs; [

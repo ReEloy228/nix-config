@@ -30,22 +30,22 @@ wsBinds
   }
   {
     key = vars.kb.workspaces.next;
-    handler = lua "hl.dsp.focus({ workspace = 'e-1' })";
-    repeating = true;
-  }
-  {
-    key = vars.kb.workspaces.prev;
     handler = lua "hl.dsp.focus({ workspace = 'e+1' })";
     repeating = true;
   }
   {
+    key = vars.kb.workspaces.prev;
+    handler = lua "hl.dsp.focus({ workspace = 'e-1' })";
+    repeating = true;
+  }
+  {
     key = vars.kb.windows.move.next;
-    handler = lua "hl.dsp.window.move({ workspace = 'e-1' })";
+    handler = lua "hl.dsp.window.move({ workspace = 'e+1' })";
     repeating = true;
   }
   {
     key = vars.kb.windows.move.prev;
-    handler = lua "hl.dsp.window.move({ workspace = 'e+1' })";
+    handler = lua "hl.dsp.window.move({ workspace = 'e-1' })";
     repeating = true;
   }
 ]

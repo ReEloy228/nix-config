@@ -4,10 +4,10 @@
     move = {
       mouse = "SUPER + mouse:272";
       kb = "SUPER + Z";
-      left = "SUPER + SHIFT + left";
-      right = "SUPER + SHIFT + right";
-      up = "SUPER + SHIFT + up";
-      down = "SUPER + SHIFT + down";
+      left = "SUPER + SHIFT + H";
+      right = "SUPER + SHIFT + L";
+      up = "SUPER + SHIFT + K";
+      down = "SUPER + SHIFT + J";
       next = "SUPER + SHIFT + Page_Up";
       prev = "SUPER + SHIFT + Page_Down";
     };
@@ -27,10 +27,10 @@
     };
     pin = "SUPER + P";
     direction = {
-      left = "SUPER + left";
-      right = "SUPER + right";
-      up = "SUPER + up";
-      down = "SUPER + down";
+      left = "SUPER + H";
+      right = "SUPER + L";
+      up = "SUPER + K";
+      down = "SUPER + J";
     };
   };
 }

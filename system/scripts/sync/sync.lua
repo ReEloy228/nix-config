@@ -163,7 +163,7 @@ local function sync(src, tgt, ignore_patterns, dontsync_patterns, dry_run)
           updated = updated + 1
         end
       else
-        log(LEVEL_INFO, "CREATE: %s", rel)
+        log(LEVEL_INFO, "CREATE:  %s", rel)
         if not dry_run then
           run(string.format("mkdir -p %s", shq(tgt .. "/" .. tgt_dir)))
           run(string.format("cp %s %s", shq(src_path), shq(tgt_path)))

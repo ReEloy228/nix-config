@@ -7,11 +7,11 @@
 
 let
   pname = "serein";
-  version = "1.0.0-nightly.20261223.142";
+  version = "1.0.0-nightly.20261230.151";
 
   src = fetchurl {
     url = "https://github.com/ViceVerse-cz/Serein/releases/download/v${version}/serein-v${version}-Linux-X64.AppImage";
-    hash = "sha256-w/gZaAHLeVxKYcqNcq63+uXOmu/hDtENWrrryot4ACU=";
+    hash = "sha256-erYXJ9poXze+N56mu3o/321VU74CJxlVDdUx4fNKZ94=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
@@ -44,5 +44,11 @@ appimageTools.wrapType2 {
     platforms = platforms.linux;
   };
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version=unstable"
+      "--version-regex"
+      "^v([0-9]+\\.[0-9]+\\.[0-9]+-nightly\\.[0-9]+\\.[0-9]+)$"
+    ];
+  };
 }
