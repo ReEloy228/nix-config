@@ -26,6 +26,8 @@ let
     });
     hyprkbm = inputs.hyprkbm.packages.${prev.stdenv.hostPlatform.system}.hyprkbm;
     quickshell = inputs.quickshell.packages.${prev.stdenv.hostPlatform.system}.default;
+    photocraft = inputs.artcraft-nix.packages.${prev.stdenv.hostPlatform.system}.photocraft;
+    effectcraft = inputs.artcraft-nix.packages.${prev.stdenv.hostPlatform.system}.effectcraft;
   };
 in
 {

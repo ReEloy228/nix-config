@@ -70,11 +70,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    effectcraft = {
-      url = "github:storytold/effectcraft";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     zed-extensions = {
       url = "github:DuskSystems/nix-zed-extensions";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -7,6 +7,14 @@
 {
   imports = with inputs; [ caelestia-nixos.homeManagerModules.default ];
 
+  home.packages = with pkgs; [
+    hyprpicker
+    grim
+    slurp
+    swappy
+    wl-clipboard
+  ];
+
   programs.caelestia = {
     enable = true;
     cli.enable = true;

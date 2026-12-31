@@ -1,16 +1,13 @@
-{ lib, ... }:
-let
-  lua = lib.generators.mkLuaInline;
-in
+{ vars, ... }:
 [
   {
-    key = "SUPER + Minus";
-    handler = lua "hl.dsp.layout('mfact -0.1')";
+    key = vars.kb.layout.resize.shrink;
+    handler = "hl.dsp.layout('splitratio -0.1')";
     repeating = true;
   }
   {
-    key = "SUPER + Equal";
-    handler = lua "hl.dsp.layout('mfact +0.1')";
+    key = vars.kb.layout.resize.grow;
+    handler = "hl.dsp.layout('splitratio +0.1')";
     repeating = true;
   }
 ]

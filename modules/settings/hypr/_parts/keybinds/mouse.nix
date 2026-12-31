@@ -1,26 +1,20 @@
 { lib, vars, ... }:
 let
   lua = lib.generators.mkLuaInline;
+
+  windowOps = {
+    move   = { dsp = "hl.dsp.window.drag()";   keys = vars.kb.windows.move;   };
+    resize = { dsp = "hl.dsp.window.resize()"; keys = vars.kb.windows.resize; };
+  };
 in
-[
+lib.concatLists (lib.mapAttrsToList (_: op: [
   {
-    key = "SUPER + mouse:272";
-    handler = lua "hl.dsp.window.drag()";
-    mouse = true;
+    key     = op.keys.mouse;
+    handler = lua op.dsp;
+    mouse   = true;
   }
   {
-    key = vars.kbMoveWindow;
-    handler = lua "hl.dsp.window.drag()";
-    mouse = true;
+    key     = op.keys.kb;
+    handler = lua op.dsp;
   }
-  {
-    key = "SUPER + mouse:273";
-    handler = lua "hl.dsp.window.resize()";
-    mouse = true;
-  }
-  {
-    key = vars.kbResizeWindow;
-    handler = lua "hl.dsp.window.resize()";
-    mouse = true;
-  }
-]
+]) windowOps)

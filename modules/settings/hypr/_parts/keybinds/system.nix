@@ -9,38 +9,29 @@ let
 in
 [
   {
-    key = vars.kbSession;
+    key = vars.kb.session.show;
     handler = lua "hl.dsp.global('caelestia:session')";
   }
   {
-    key = vars.kbShowPanels;
+    key = vars.kb.session.panels;
     handler = lua "hl.dsp.global('caelestia:showall')";
   }
   {
-    key = vars.kbLock;
+    key = vars.kb.session.lock;
     handler = lua "hl.dsp.global('caelestia:lock')";
   }
   {
-    key = vars.kbClearNotifs;
+    key = vars.kb.session.clear;
     handler = lua "hl.dsp.global('caelestia:clearNotifs')";
     locked = true;
   }
   {
-    key = vars.kbRestoreLock;
-    handler = hl.dsp.exec_cmd "systemctl --user start caelestia";
-    locked = true;
-  }
-  {
-    key = "SUPER + SHIFT + L";
-    handler = hl.dsp.exec_cmd "systemctl suspend-then-hibernate";
-  }
-  {
-    key = "CTRL + SUPER + SHIFT + R";
+    key = vars.kb.session.stop;
     handler = hl.dsp.exec_cmd "systemctl --user stop caelestia";
     release = true;
   }
   {
-    key = "CTRL + SUPER + ALT + R";
+    key = vars.kb.session.start;
     handler = hl.dsp.exec_cmd "systemctl --user restart caelestia";
     release = true;
   }

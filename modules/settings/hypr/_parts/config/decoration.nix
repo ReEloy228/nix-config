@@ -2,22 +2,22 @@
 {
   decoration = {
     blur = {
-      enabled = vars.blurEnabled;
-      ignore_opacity = true;
-      input_methods = vars.blurInputMethods;
-      new_optimizations = true;
-      passes = vars.blurPasses;
-      popups = vars.blurPopups;
-      size = vars.blurSize;
-      special = vars.blurSpecialWs;
-      xray = vars.blurXray;
+      enabled = vars.blur.enabled;
+      ignore_opacity = vars.blur.ignore_opacity;
+      input_methods = vars.blur.inputMethods;
+      new_optimizations = vars.blur.new_optimizations;
+      passes = vars.blur.passes;
+      popups = vars.blur.popups;
+      size = vars.blur.size;
+      special = vars.blur.special_ws;
+      xray = vars.blur.xray;
     };
     shadow = {
-      color = vars.shadowColour;
-      enabled = vars.shadowEnabled;
-      range = vars.shadowRange;
-      render_power = vars.shadowRenderPower;
+      color = vars.shadow.color;
+      enabled = vars.shadow.enabled;
+      range = vars.shadow.range;
+      render_power = vars.shadow.render_power;
     };
-    rounding = vars.windowRounding;
+    rounding = vars.window.rounding;
   };
 }

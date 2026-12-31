@@ -1,24 +1,20 @@
 { vars, ... }:
 {
   input = {
-    kb_layout = "us,ru";
-    kb_options = vars.kbOptions;
-    sensitivity = -0.85;
-    repeat_delay = 250;
-    repeat_rate = 35;
-    numlock_by_default = false;
-    focus_on_close = 1;
-    accel_profile = "flat";
+    kb_layout = vars.input.kb.layout;
+    kb_options = vars.input.kb.options;
+    sensitivity = vars.input.ms.sensitivity;
+    repeat_delay = vars.input.kb.repeat.delay;
+    repeat_rate = vars.input.kb.repeat.rate;
+    numlock_by_default = vars.input.numlock.by_default;
+    focus_on_close = vars.input.focus.on_close;
+    accel_profile = vars.input.ms.accel_profile;
     touchpad = {
-      disable_while_typing = vars.touchpadDisableTyping;
-      natural_scroll = true;
-      scroll_factor = vars.touchpadScrollFactor;
+      disable_while_typing = vars.input.touchpad.disable_while_typing;
+      natural_scroll = vars.input.touchpad.natural_scroll;
+      scroll_factor = vars.input.touchpad.scroll_factor;
     };
   };
-  cursor = {
-    hotspot_padding = 1;
-  };
-  binds = {
-    scroll_event_delay = 0;
-  };
+  cursor.hotspot_padding = vars.cursor.hotspot_padding;
+  binds.scroll_event_delay = vars.input.ms.scroll_event_delay;
 }

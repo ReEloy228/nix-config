@@ -1,47 +1,28 @@
-{ lib, hl, ... }:
-let
-  lua = lib.generators.mkLuaInline;
-in
+{ vars, hl, ... }:
 [
   {
-    key = "SUPER + SHIFT + S";
-    handler = lua "hl.dsp.global('caelestia:screenshotFreeze')";
+    key = vars.kb.screenshot.range;
+    handler = hl.dsp.exec_cmd "slurp -d | grim -g - - | wl-copy";
   }
   {
-    key = "SUPER + SHIFT + ALT + S";
-    handler = lua "hl.dsp.global('caelestia:screenshot')";
-  }
-  {
-    key = "SUPER + ALT + R";
-    handler = hl.dsp.exec_cmd "caelestia record -s";
-  }
-  {
-    key = "CTRL + ALT + R";
-    handler = hl.dsp.exec_cmd "caelestia record";
-  }
-  {
-    key = "SUPER + SHIFT + ALT + R";
-    handler = hl.dsp.exec_cmd "caelestia record -r";
-  }
-  {
-    key = "SUPER + SHIFT + C";
+    key = vars.kb.screenshot.picker;
     handler = hl.dsp.exec_cmd "hyprpicker -a";
   }
   {
-    key = "SUPER + V";
-    handler = hl.dsp.exec_cmd "pkill fuzzel || caelestia clipboard";
+    key = vars.kb.clipboard.pick;
+    handler = hl.dsp.exec_cmd "caelestia clipboard pick";
   }
   {
-    key = "SUPER + ALT + V";
-    handler = hl.dsp.exec_cmd "pkill fuzzel || caelestia clipboard -d";
+    key = vars.kb.clipboard.delete;
+    handler = hl.dsp.exec_cmd "caelestia clipboard delete";
   }
   {
-    key = "SUPER + Period";
-    handler = hl.dsp.exec_cmd "pkill fuzzel || caelestia emoji -p";
-  }
-  {
-    key = "Print";
-    handler = hl.dsp.exec_cmd "caelestia screenshot";
+    key = vars.kb.screenshot.fullscreen.base;
+    handler = hl.dsp.exec_cmd "caelestia screenshot -c";
     locked = true;
+  }
+  {
+    key = vars.kb.screenshot.fullscreen.with_edit;
+    handler = hl.dsp.exec_cmd "caelestia screenshot -c -e";
   }
 ]

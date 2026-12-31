@@ -1,6 +1,6 @@
 { vars, ... }:
 ''
-  hl.window_rule({ name = "opacity", match = { fullscreen = false }, opacity = "${toString vars.windowOpacity} override" })
+  hl.window_rule({ name = "opacity", match = { fullscreen = false }, opacity = "${toString vars.window.opacity} override" })
   hl.window_rule({ name = "opaque", match = { class = "foot|equibop|org\\.quickshell|imv|swappy" }, opaque = true })
   hl.window_rule({ name = "center_float", match = { float = true, xwayland = false }, center = true })
   hl.window_rule({ name = "float_guifetch", match = { class = "guifetch" }, float = true })

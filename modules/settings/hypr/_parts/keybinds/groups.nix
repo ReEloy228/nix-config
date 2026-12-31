@@ -4,34 +4,30 @@ let
 in
 [
   {
-    key = vars.kbToggleGroup;
+    key = vars.kb.groups.group;
     handler = lua "hl.dsp.group.toggle()";
   }
   {
-    key = vars.kbUngroup;
+    key = vars.kb.groups.ungroup;
     handler = lua "hl.dsp.window.move({ out_of_group = true })";
   }
   {
-    key = "SUPER + SHIFT + Comma";
-    handler = lua "hl.dsp.group.lock({ action = 'toggle' })";
-  }
-  {
-    key = "ALT + Tab";
+    key = vars.kb.cycle.next.window;
     handler = lua "hl.dsp.window.cycle_next()";
     repeating = true;
   }
   {
-    key = "SHIFT + ALT + Tab";
+    key = vars.kb.cycle.prev.window;
     handler = lua "hl.dsp.window.cycle_next({ prev = true })";
     repeating = true;
   }
   {
-    key = "CTRL + ALT + Tab";
+    key = vars.kb.cycle.next.group;
     handler = lua "hl.dsp.group.next()";
     repeating = true;
   }
   {
-    key = "CTRL + SHIFT + ALT + Tab";
+    key = vars.kb.cycle.prev.group;
     handler = lua "hl.dsp.group.prev()";
     repeating = true;
   }
