@@ -17,13 +17,16 @@ let
   buildDir = config.nix.settings.build-dir;
 
   rebuildCmd = "${runLimited} nixos-rebuild --flake /etc/nixos#nixos";
-  syncCmd = "sudo python3 /etc/nixos/system/scripts/sync/sync.py /home/user/Projects/nixos-config --ignore-file /etc/nixos/system/scripts/sync/sync.ignore --dontsync-file /etc/nixos/system/scripts/sync/dontsync.ignore";
-  themeCmd = "sudo -E python3 /etc/nixos/system/scripts/caelestia-theme/theme_generator.py /etc/nixos/system/software/customize/stylix/caelestia-theme.yaml";
+  syncCmd = "sudo lua /etc/nixos/system/scripts/sync/sync.lua /home/user/Projects/nixos-config --ignore-file /etc/nixos/system/scripts/sync/sync.ignore --dontsync-file /etc/nixos/system/scripts/sync/dontsync.ignore";
+  #themeCmd = "sudo -E python3 /etc/nixos/system/scripts/caelestia-theme/theme_generator.py /etc/nixos/system/software/customize/stylix/caelestia-theme.yaml";
+  themeCmd = "sudo -E lua /etc/nixos/system/scripts/caelestia-theme/theme_generator.lua /etc/nixos/system/software/customize/stylix/caelestia-theme.yaml";
+  linesCmd = "lua /etc/nixos/system/scripts/other/count_lines.lua /etc/nixos";
 in
 {
   programs.fish.shellAliases = {
     nixos-sync = syncCmd;
     nixos-theme-sync = themeCmd;
+    nixos-lines = linesCmd;
 
     nixos-switch = "nixos-sync && nixos-switch-without-sync";
     nixos-switch-without-sync = "nixos-theme-sync && ${rebuildCmd} switch ${buildFlags}";
