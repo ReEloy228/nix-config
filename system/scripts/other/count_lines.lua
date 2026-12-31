@@ -3,7 +3,8 @@ local dir = arg[1] or "."
 
 local counts = {}
 local files  = {}
-local total  = 0
+local total       = 0
+local total_files = 0
 
 local function get_ext(name)
   local ext = name:match("%.([^%.]+)$")
@@ -32,7 +33,8 @@ local function walk(path)
     local n = count_lines(file)
     counts[ext] = (counts[ext] or 0) + n
     files[ext]  = (files[ext]  or 0) + 1
-    total = total + n
+    total       = total + n
+    total_files = total_files + 1
   end
   p:close()
 end
@@ -49,4 +51,4 @@ for _, k in ipairs(keys) do
   print(string.format("%-20s %10d %10d", k, counts[k], files[k]))
 end
 print(string.rep("-", 42))
-print(string.format("%-20s %10d", "TOTAL", total))
+print(string.format("%-20s %10d %10d", "TOTAL", total, total_files))
